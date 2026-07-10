@@ -11,18 +11,20 @@ var ranking = {
 };
 
 // Ranking info we need to loop through
-radio_groups = ["permit", "age", "prox", "comp", "cond", "soil", "slope"];
+const radioGroups = ["permit", "age", "prox", "comp", "cond", "soil", "slope"];
 
 function validateForm() {
 	if(isNaN(ranking.apn) == true || ranking.apn == "") {
 		alert("Error: Parcel Number must be included and must be a number!");
 		return 0;
-	}else return 1;
+	} else {
+		return 1;
+	}
 }
 
 function calculateRanking() {
 	ranking.total_score=0;
-	radio_groups.forEach(calcScore);
+	radioGroups.forEach(calcScore);
 	function calcScore(item, index) {
 		//console.log(ranking[item])
 		ranking.total_score += transform(item, ranking[item]);
@@ -42,7 +44,7 @@ $(document).ready(function() {
 		$('#alert_success').prop('disabled', false);
 	  }
 	// Modify ranking obj from radio buttons
-	radio_groups.forEach(setUpRank);
+	radioGroups.forEach(setUpRank);
 	function setUpRank(item, index) {
 		ranking[item] = $("input[name=" + item + "]:checked").val();
 	}
