@@ -2,10 +2,9 @@ function transform(item, value) {
 
 	var return_val = 0;
 
-	if(item == "permit") {
+	if(item === "permit") {
 		switch(value) {
 			case "Yes":
-				return_val = 0;
 				break;
 			case "No":
 				return_val = 10;
@@ -16,7 +15,7 @@ function transform(item, value) {
 		return return_val;
 	}
 
-	else if(item == "age") {
+	else if(item === "age") {
 		switch(value) {
 			case "Before 1980":
 				return_val = 5;
@@ -45,7 +44,7 @@ function transform(item, value) {
 		return return_val;
 	}
 
-	else if(item == "prox") {
+	else if(item === "prox") {
 		switch(value) {
 			case "Under 50ft":
 				return_val = 10;
@@ -68,7 +67,7 @@ function transform(item, value) {
 		return return_val;
 	}
 
-	else if(item == "comp") {
+	else if(item === "comp") {
 		switch(value) {
 			case "Yes":
 				return_val = 0;
@@ -82,7 +81,7 @@ function transform(item, value) {
 		return return_val;
 	}
 
-	else if(item == "cond") {
+	else if(item === "cond") {
 		switch(value) {
 			case "Good":
 				return_val = 1;
@@ -105,7 +104,7 @@ function transform(item, value) {
 		return return_val;
 	}
 
-	else if(item == "soil") {
+	else if(item === "soil") {
 		switch(value) {
 			case "Zone-4":
 				return_val = 5;
@@ -128,7 +127,7 @@ function transform(item, value) {
 		return return_val; 
 	}
 
-	else if(item == "slope") {
+	else if(item === "slope") {
 		switch(value) {
 			case "0-5%":
 				return_val = 1;
@@ -154,4 +153,5 @@ function transform(item, value) {
 		return return_val;
 	}
 
+	return return_val;
 }
